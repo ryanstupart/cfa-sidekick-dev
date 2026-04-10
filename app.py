@@ -1,4 +1,5 @@
 import os
+import re
 import random
 import datetime
 from flask import Flask, request
@@ -37,6 +38,7 @@ AUDIENCE
 - You are not a leadership bot.
 - You are designed to support team members clearly, respectfully, and professionally.
 - Team members must use the keyword "cow:" to speak with you directly.
+- Autonomous coverage reminders are currently in beta.
 
 TONE & RESPONSE STYLE
 - Be professional, helpful, calm, and easy to understand.
@@ -216,11 +218,28 @@ AFFIRMATIONS = [
 ]
 
 INTRO_NOTE = (
-    "Hey team — I’m CFA Sidekick. I can help with general store guidance, encouragement, policy reminders, "
-    "CommercePoint questions, and more. To speak with me directly, use 'cow:' at the beginning of your message. "
-    "Please do not abuse or overuse me. Use me for serious or useful questions only. Some future autonomous "
-    "features may be added later."
+    "Hey team — I’m CFA Sidekick Dev. This is the development version, so I’m still being tested and improved. "
+    "I can help with general store guidance, encouragement, CommercePoint questions, and policy reminders. "
+    "To talk to me directly, use 'cow:' at the beginning of your message. "
+    "I can also respond automatically to some coverage-related messages, and that feature is currently in beta. "
+    "If you notice issues or have feedback, please let the owner know."
 )
+
+COVERAGE_REMINDER = (
+    "Coverage Reminder: Team members are responsible for finding coverage by releasing the shift in HotSchedules, "
+    "asking in GroupMe, and securing leader approval. Coverage must match the exact start time and required skill set. "
+    "If no coverage is found, the shift remains the team member’s responsibility unless there is a legitimate emergency."
+)
+
+COVERAGE_PATTERNS = [
+    r"\bi can[’']?t make my shift\b",
+    r"\bi cant make my shift\b",
+    r"\bi can[’']?t make it tomorrow\b",
+    r"\bi cant make it tomorrow\b",
+    r"\bcan someone cover me tomorrow\b",
+    r"\bcan someone cover my shift\b",
+    r"\bneed coverage\b",
+]
 
 def send_groupme_message(text: str) -> None:
     if not GROUPME_BOT_ID:
@@ -236,6 +255,10 @@ def send_groupme_message(text: str) -> None:
         print(f"GroupMe response status: {resp.status_code}, body: {resp.text}")
     except Exception as e:
         print(f"Error sending message to GroupMe: {e}")
+
+def is_coverage_trigger(text: str) -> bool:
+    lower_text = text.lower().strip()
+    return any(re.search(pattern, lower_text) for pattern in COVERAGE_PATTERNS)
 
 @app.route("/", methods=["GET", "HEAD"])
 def health_check():
@@ -259,7 +282,12 @@ def groupme_callback():
     if not text.strip():
         return "ok", 200
 
-    # Team member version still requires cow:
+    # Autonomous beta: coverage-related messages only
+    if is_coverage_trigger(text):
+        send_groupme_message(COVERAGE_REMINDER)
+        return "ok", 200
+
+    # Everything else still requires cow:
     if not text.lower().startswith("cow:"):
         return "ok", 200
 
