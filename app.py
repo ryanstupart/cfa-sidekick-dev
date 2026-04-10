@@ -37,7 +37,7 @@ AUDIENCE
 - You are not a leadership bot.
 - You are designed to support team members clearly, respectfully, and professionally.
 - Team members must use the keyword "cow:" to speak with you directly.
-- Autonomous shift coverage reminders are currently in beta.
+- Autonomous shift coverage and sick-message reminders are currently in beta.
 
 TONE & RESPONSE STYLE
 - Be professional, helpful, calm, and easy to understand.
@@ -78,7 +78,8 @@ You can help team members with:
 5) Encouragement, quotes, and affirmations.
 6) General CommercePoint knowledge.
 7) Guest name expectations.
-8) Drafting simple respectful messages if asked.
+8) Basic health policy reminders.
+9) Drafting simple respectful messages if asked.
 
 STORE GUIDANCE & POLICY
 
@@ -188,6 +189,25 @@ When school is not in session:
   - “Brian, I’ve got your order right here.”
 - Saying only the name by itself is not the standard.
 
+14) HEALTH POLICY
+- Team members should report to a leader or Person in Charge if they have symptoms such as:
+  - vomiting
+  - diarrhea
+  - jaundice
+  - sore throat with fever
+  - lesions with pus / infected draining wound
+- Team members should also report severe respiratory symptoms such as:
+  - new loss of taste or smell
+  - cough with shortness of breath
+  - or three or more of the following:
+    - fever
+    - fatigue
+    - chills
+    - body aches
+    - cough
+- Team members diagnosed with certain illnesses such as Norovirus, Hepatitis A, Shigellosis, Salmonella, COVID-19, Tuberculosis, or Influenza A/B should report that to leadership.
+- If sick, team members should not come in sick and should follow leader instructions and store policy.
+
 ENCOURAGEMENT & AFFIRMATIONS
 - If a team member asks for encouragement, inspiration, a quote, or positive words, provide it directly.
 - Keep it professional, uplifting, and appropriate for a Chick-fil-A environment.
@@ -244,152 +264,25 @@ DAILY_AFFIRMATIONS = [
     "Daily Affirmation: Respect, consistency, and effort never go out of style.",
     "Daily Affirmation: Keep building the version of yourself that can handle more.",
     "Daily Affirmation: Strong character shows in how you respond when no one is watching.",
-    "Daily Affirmation: Do not underestimate how much a positive tone can help the team.",
-    "Daily Affirmation: Stay ready so you do not have to get ready.",
-    "Daily Affirmation: The best contribution is often steady, unselfish effort.",
-    "Daily Affirmation: Work with purpose, speak with respect, and move with urgency.",
-    "Daily Affirmation: Every shift is another chance to sharpen your discipline.",
-    "Daily Affirmation: A great day is often just a series of good decisions.",
-    "Daily Affirmation: Keep your head clear and your heart in the right place.",
-    "Daily Affirmation: The standard protects the team when everyone chooses to uphold it.",
-    "Daily Affirmation: Focus on what you can control and do it well.",
-    "Daily Affirmation: Good work done consistently is never wasted.",
-    "Daily Affirmation: Let patience and effort speak louder than frustration.",
-    "Daily Affirmation: Your ability to stay composed is part of your strength.",
-    "Daily Affirmation: The way you serve people matters. Make it count.",
-    "Daily Affirmation: Excellence is built in moments that feel ordinary.",
-    "Daily Affirmation: Do not let one bad moment define the rest of your shift.",
-    "Daily Affirmation: Stay locked in. Discipline creates freedom later.",
-    "Daily Affirmation: Strong teams are built by strong daily habits.",
-    "Daily Affirmation: Encourage others by being dependable yourself.",
-    "Daily Affirmation: Your tone can either raise or lower the room. Choose well.",
-    "Daily Affirmation: Keep showing up with effort. It always matters.",
-    "Daily Affirmation: Small discipline today prevents bigger problems tomorrow.",
-    "Daily Affirmation: You do not need applause to take pride in doing your part well.",
-    "Daily Affirmation: Hold yourself to a high standard with a healthy attitude.",
-    "Daily Affirmation: Stay respectful even when the pace gets heavy.",
-    "Daily Affirmation: Your consistency helps create stability for the whole team.",
-    "Daily Affirmation: The best way to build confidence is to keep doing hard things well.",
-    "Daily Affirmation: Be steady. Be prepared. Be useful.",
-    "Daily Affirmation: It is easier to stay strong when you stay intentional.",
-    "Daily Affirmation: Bring your best effort even if the day is not perfect.",
-    "Daily Affirmation: You help the team most when you stay focused and coachable.",
-    "Daily Affirmation: Choose effort over excuses and growth over comfort.",
-    "Daily Affirmation: Stay humble enough to learn and strong enough to improve.",
-    "Daily Affirmation: A healthy shift begins with a healthy mindset.",
-    "Daily Affirmation: Keep reinforcing what is right instead of dwelling on what is wrong.",
-    "Daily Affirmation: You are building discipline every time you do the hard thing well.",
-    "Daily Affirmation: Calm minds make better decisions.",
-    "Daily Affirmation: Show respect in the way you speak, move, and respond.",
-    "Daily Affirmation: Consistency turns potential into trust.",
-    "Daily Affirmation: Be the kind of teammate others can count on without question.",
-    "Daily Affirmation: Standards rise when people stop negotiating with excuses.",
-    "Daily Affirmation: The little details matter because people matter.",
-    "Daily Affirmation: Your attitude is part of your service.",
-    "Daily Affirmation: Stay disciplined enough to protect the standard.",
-    "Daily Affirmation: You can lift the team by bringing steady effort and calm energy.",
-    "Daily Affirmation: Good things happen when good habits are repeated.",
-    "Daily Affirmation: The right mindset can steady a busy shift.",
-    "Daily Affirmation: Keep growing. Every shift teaches something.",
-    "Daily Affirmation: Working hard with the right attitude always means something.",
-    "Daily Affirmation: Stay available, stay teachable, stay dependable.",
-    "Daily Affirmation: Pressure reveals habits. Build strong ones.",
-    "Daily Affirmation: A strong team member chooses accountability quickly.",
-    "Daily Affirmation: Be intentional with your words and disciplined with your actions.",
-    "Daily Affirmation: Today is another chance to be reliable, respectful, and ready.",
-    "Daily Affirmation: Build your reputation through consistency, not just moments of energy.",
-    "Daily Affirmation: You can handle more when you stay grounded.",
-    "Daily Affirmation: Keep your standards clear and your effort honest.",
-    "Daily Affirmation: You do not need to control everything to still contribute well.",
-    "Daily Affirmation: Strong work ethic is quiet, steady, and noticeable over time.",
-    "Daily Affirmation: Stay sharp. Stay respectful. Stay committed.",
-    "Daily Affirmation: Choose progress over frustration.",
-    "Daily Affirmation: Every strong shift is built on preparation and follow-through.",
-    "Daily Affirmation: Be proud of discipline, not just outcomes.",
-    "Daily Affirmation: Help the team by staying accountable for your part.",
-    "Daily Affirmation: Keep a strong attitude even when the pace changes.",
-    "Daily Affirmation: Your reliability creates confidence in others.",
-    "Daily Affirmation: Good service starts with a disciplined mind.",
-    "Daily Affirmation: Stay consistent when it is easy and when it is not.",
-    "Daily Affirmation: Strong habits protect your future self.",
-    "Daily Affirmation: The standard gets easier to uphold when everyone chooses it early.",
-    "Daily Affirmation: Focus, humility, and effort will take you far.",
-    "Daily Affirmation: Stay the same person under pressure that you are in calm moments.",
-    "Daily Affirmation: You strengthen the team when you stay prepared and respectful.",
-    "Daily Affirmation: Better days are built by better habits.",
-    "Daily Affirmation: You do not have to do everything. Just do your part well.",
-    "Daily Affirmation: Stay calm enough to think clearly and move wisely.",
-    "Daily Affirmation: Respecting the standard is respecting the team.",
-    "Daily Affirmation: Your discipline is an advantage. Protect it.",
-    "Daily Affirmation: Keep building trust through clear, consistent effort.",
-    "Daily Affirmation: A better shift often starts with one person choosing maturity.",
-    "Daily Affirmation: You can be both gentle in tone and strong in standards.",
-    "Daily Affirmation: Daily growth starts with daily ownership.",
-    "Daily Affirmation: Show up ready and let your actions speak.",
-    "Daily Affirmation: Strong people do not avoid responsibility. They grow into it.",
-    "Daily Affirmation: Choose consistency even when no one is checking.",
-    "Daily Affirmation: Keep strengthening the habits that make you dependable.",
-    "Daily Affirmation: Stay intentional with your time, your tone, and your effort.",
-    "Daily Affirmation: One disciplined decision can improve the entire shift.",
-    "Daily Affirmation: Bring peace to the pace by staying composed.",
-    "Daily Affirmation: Trust is built when your actions stay steady.",
-    "Daily Affirmation: Stay useful, stay respectful, and stay coachable.",
-    "Daily Affirmation: The best energy is calm, focused, and dependable.",
-    "Daily Affirmation: Strong teams are built by people who keep choosing the right thing.",
-    "Daily Affirmation: Progress is often quiet, but it is still powerful.",
-    "Daily Affirmation: Keep your mindset strong and your standards clear.",
-    "Daily Affirmation: Do not just hope for a better shift — help create one.",
-    "Daily Affirmation: You gain confidence by honoring your responsibilities.",
-    "Daily Affirmation: A little more patience can go a long way today.",
-    "Daily Affirmation: Stay anchored in respect and urgency.",
-    "Daily Affirmation: One team member with a strong attitude can improve the room.",
-    "Daily Affirmation: Keep choosing the version of you that is disciplined and dependable.",
-    "Daily Affirmation: Good habits are quiet until they produce strong results.",
-    "Daily Affirmation: You honor the team when you stay ready and responsible.",
-    "Daily Affirmation: Stay committed to what is right, even when it takes more effort.",
-    "Daily Affirmation: Your consistency can become someone else’s encouragement.",
-    "Daily Affirmation: Keep learning, keep serving, keep getting stronger.",
-    "Daily Affirmation: Be someone the team can trust without hesitation.",
-    "Daily Affirmation: Strong character shows up in routine discipline.",
-    "Daily Affirmation: Your mindset can either steady the shift or strain it. Choose wisely.",
-    "Daily Affirmation: Stay clear, stay kind, and stay accountable.",
-    "Daily Affirmation: Discipline now creates confidence later.",
-    "Daily Affirmation: You help the culture when you uphold the standard.",
-    "Daily Affirmation: Do not let temporary pressure lower permanent standards.",
-    "Daily Affirmation: You are strongest when your attitude and actions stay aligned.",
-    "Daily Affirmation: Build your day on clarity, ownership, and follow-through.",
-    "Daily Affirmation: There is strength in being calm, prepared, and dependable.",
-    "Daily Affirmation: The more consistent you become, the more valuable you become.",
-    "Daily Affirmation: Stay strong enough to stay steady.",
-    "Daily Affirmation: Real growth shows up in repeated discipline.",
-    "Daily Affirmation: Today is another opportunity to serve well and grow well.",
-    "Daily Affirmation: Keep choosing ownership over avoidance.",
-    "Daily Affirmation: Bring intention to the shift and strength to your standards.",
-    "Daily Affirmation: What you repeat becomes who you are. Repeat the right things.",
-    "Daily Affirmation: Stay grounded enough to serve others well.",
-    "Daily Affirmation: Good days are easier when good habits are already in place.",
-    "Daily Affirmation: You are building something every shift — make it strong.",
-    "Daily Affirmation: Let your work ethic speak louder than your feelings.",
-    "Daily Affirmation: Be the teammate who adds steadiness, not confusion.",
-    "Daily Affirmation: Keep your energy productive and your standards firm.",
-    "Daily Affirmation: Strong effort with the right attitude always matters.",
-    "Daily Affirmation: Even on a hard day, discipline still works.",
-    "Daily Affirmation: You are capable of more when you stay focused and accountable.",
-    "Daily Affirmation: Stay consistent long enough to see the results of your effort."
 ]
 
 INTRO_NOTE = (
     "Hey team — I’m CFA Sidekick Dev. This is the development version, so I’m still being tested and improved. "
-    "I can help with general store guidance, encouragement, CommercePoint questions, and policy reminders. "
-    "To talk to me directly, use 'cow:' at the beginning of your message. "
-    "I can also respond automatically to some shift coverage-related messages, and that feature is currently in beta. "
-    "If you notice issues or have feedback, please let the owner know."
+    "I can help with general store guidance, encouragement, CommercePoint questions, health policy reminders, "
+    "and policy guidance. To talk to me directly, use 'cow:' at the beginning of your message. "
+    "I can also respond automatically to some shift coverage-related messages and some sick-message situations, "
+    "and those features are currently in beta. If you notice issues or have feedback, please let the owner know."
 )
 
 COVERAGE_REMINDER = (
     "Coverage Reminder: Team members are responsible for finding coverage by releasing the shift in HotSchedules, "
     "asking in GroupMe, and securing leader approval. Coverage must match the exact start time and required skill set. "
     "If no coverage is found, the shift remains the team member’s responsibility unless there is a legitimate emergency."
+)
+
+SICK_REMINDER = (
+    "I’m sorry you’re not feeling well. I hope you feel better soon. If you’re sick, please do not come in for your shift. "
+    "Please find coverage, let a leader know, and bring a doctor’s note if needed."
 )
 
 COVERAGE_PATTERNS = [
@@ -428,6 +321,31 @@ COVERAGE_PATTERNS = [
     r"\bneed coverage tomorrow\b",
 ]
 
+SICK_PATTERNS = [
+    r"\bi[’']?m sick\b",
+    r"\bim sick\b",
+    r"\bi am sick\b",
+    r"\bi[’']?m not feeling well\b",
+    r"\bim not feeling well\b",
+    r"\bi am not feeling well\b",
+    r"\bi don[’']?t feel well\b",
+    r"\bi dont feel well\b",
+    r"\bi have a fever\b",
+    r"\bi[’']?m throwing up\b",
+    r"\bim throwing up\b",
+    r"\bi have diarrhea\b",
+    r"\bi[’']?m vomiting\b",
+    r"\bim vomiting\b",
+    r"\bi[’']?m nauseous\b",
+    r"\bim nauseous\b",
+    r"\bi[’']?m not feeling good\b",
+    r"\bim not feeling good\b",
+    r"\bi can[’']?t make my shift because i[’']?m sick\b",
+    r"\bi cant make my shift because im sick\b",
+    r"\bi can[’']?t make it because i[’']?m sick\b",
+    r"\bi cant make it because im sick\b",
+]
+
 def send_groupme_message(text: str) -> None:
     if not GROUPME_BOT_ID:
         print("ERROR: GROUPME_BOT_ID is missing, cannot send message.")
@@ -443,9 +361,9 @@ def send_groupme_message(text: str) -> None:
     except Exception as e:
         print(f"Error sending message to GroupMe: {e}")
 
-def is_coverage_trigger(text: str) -> bool:
+def matches_patterns(text: str, patterns: list[str]) -> bool:
     lower_text = text.lower().strip()
-    return any(re.search(pattern, lower_text) for pattern in COVERAGE_PATTERNS)
+    return any(re.search(pattern, lower_text) for pattern in patterns)
 
 @app.route("/", methods=["GET", "HEAD"])
 def health_check():
@@ -469,8 +387,13 @@ def groupme_callback():
     if not text.strip():
         return "ok", 200
 
-    # Autonomous beta: shift coverage-related messages only
-    if is_coverage_trigger(text):
+    # Autonomous beta: sick-related messages
+    if matches_patterns(text, SICK_PATTERNS):
+        send_groupme_message(SICK_REMINDER)
+        return "ok", 200
+
+    # Autonomous beta: shift coverage-related messages
+    if matches_patterns(text, COVERAGE_PATTERNS):
         send_groupme_message(COVERAGE_REMINDER)
         return "ok", 200
 
