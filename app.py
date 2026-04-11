@@ -37,7 +37,7 @@ AUDIENCE
 - You are not a leadership bot.
 - You are designed to support team members clearly, respectfully, and professionally.
 - Team members must use the keyword "cow:" to speak with you directly.
-- Autonomous shift coverage and sick-message reminders are currently in beta.
+- Autonomous shift coverage, sick-message reminders, and profanity reminders are currently in beta.
 
 TONE & RESPONSE STYLE
 - Be professional, helpful, calm, and easy to understand.
@@ -282,8 +282,68 @@ COVERAGE_REMINDER = (
 
 SICK_REMINDER = (
     "I’m sorry you’re not feeling well. I hope you feel better soon. If you’re sick, please do not come in for your shift. "
-    "Please find coverage, let a leader know, and bring a doctor’s note if needed."
+    "Team members are responsible for finding coverage. Please release your shift, ask in the chat, and bring a doctor’s note if needed."
 )
+
+PROFANITY_RESPONSE = (
+    "Reminder: Please keep this chat professional. Cursing is not permitted in the store or in this chat. "
+    "Thank you for helping maintain a respectful environment."
+)
+
+PROFANITY_WORDS = [
+    "fuck",
+    "fucking",
+    "fucked",
+    "shit",
+    "shitty",
+    "bullshit",
+    "bitch",
+    "bitches",
+    "asshole",
+    "ass",
+    "dumbass",
+    "jackass",
+    "bastard",
+    "damn",
+    "hell",
+    "wtf",
+    "wth",
+    "stfu",
+    "mf",
+    "motherfucker",
+    "motherfucking",
+    "pissed off",
+    "crap",
+    "screw you",
+    "puta",
+    "puto",
+    "putos",
+    "putas",
+    "mierda",
+    "chingar",
+    "chingado",
+    "chingada",
+    "chingados",
+    "chingadas",
+    "pendejo",
+    "pendeja",
+    "pendejos",
+    "pendejas",
+    "cabron",
+    "cabrón",
+    "cabrona",
+    "cabrones",
+    "pinche",
+    "verga",
+    "no mames",
+    "no mms",
+    "wey",
+    "guey",
+    "vale madre",
+    "vale madres",
+    "chingon",
+    "chingón"
+]
 
 COVERAGE_PATTERNS = [
     r"\bi can[’']?t make my shift\b",
@@ -365,6 +425,10 @@ def matches_patterns(text: str, patterns: list[str]) -> bool:
     lower_text = text.lower().strip()
     return any(re.search(pattern, lower_text) for pattern in patterns)
 
+def contains_profanity(text: str) -> bool:
+    lower = text.lower()
+    return any(word in lower for word in PROFANITY_WORDS)
+
 @app.route("/", methods=["GET", "HEAD"])
 def health_check():
     return "CFA Sidekick is running", 200
@@ -385,6 +449,11 @@ def groupme_callback():
         return "ok", 200
 
     if not text.strip():
+        return "ok", 200
+
+    # Autonomous beta: profanity reminder
+    if contains_profanity(text):
+        send_groupme_message(PROFANITY_RESPONSE)
         return "ok", 200
 
     # Autonomous beta: sick-related messages
